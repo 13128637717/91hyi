@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华医网助手配置</title>
+  <style>
+    :root {
+      --primary-color: #4285f4;
+      --primary-light: #e8f0fe;
+      --success-color: #34a853;
+      --text-primary: #202124;
+      --text-secondary: #5f6368;
+      --background-color: #ffffff;
+      --border-color: #dadce0;
+      --shadow-light: 0 2px 6px rgba(0, 0, 0, 0.05);
+      --border-radius: 12px;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      width: 280px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background-color: var(--background-color);
+      border-radius: var(--border-radius);
+    }
+    
+    .header {
+      text-align: center;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      background-color: var(--primary-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 24px;
+      font-weight: bold;
+    }
+    
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    
+    .control-section {
+      background-color: var(--primary-light);
+      padding: 16px;
+      border-radius: var(--border-radius);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .control-section:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-light);
+    }
+    
+    .toggle-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    
+    .toggle-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    /* 现代风格开关 */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 28px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #e0e0e0;
+      transition: .3s ease;
+      border-radius: 28px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s ease;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    
+    input:checked + .slider {
+      background-color: var(--success-color);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(24px);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .status {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 12px 16px;
+      background-color: var(--primary-light);
+      border-radius: var(--border-radius);
+      margin-top: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    .status.active {
+      background-color: var(--success-color);
+      color: white;
+    }
+    
+    .info {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">华</div>
+      <div class="title">华医网助手</div>
+      <div class="subtitle">自动化优化工具</div>
+    </div>
+    
+    <div class="control-section">
+      <div class="toggle-container">
+        <span class="toggle-label">启用功能</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleSwitch">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    
+    <div class="status" id="statusText">功能状态：未开启</div>
+    
+    <div class="info">
+      为您提供便捷的华医网体验优化
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

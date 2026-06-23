@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "华医网助手",
+  "version": "1.0",
+  "description": "华医网网课助手",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": ["https://aip.baidubce.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://cme28.91huayi.com/*", "https://sdnew.91huayi.com/ExamInterface/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
